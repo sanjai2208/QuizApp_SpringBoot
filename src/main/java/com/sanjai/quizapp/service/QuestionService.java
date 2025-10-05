@@ -1,11 +1,13 @@
 package com.sanjai.quizapp.service;
 
-import com.sanjai.quizapp.Question;
+import com.sanjai.quizapp.model.Question;
 import com.sanjai.quizapp.repository.QuestionRepo;
-import org.springframework.data.domain.PageRequest;
-import org.springframework.data.domain.Sort;
+
+import org.springframework.http.HttpStatus;
+import org.springframework.http.ResponseEntity;
 import org.springframework.stereotype.Service;
 
+import java.util.ArrayList;
 import java.util.List;
 
 @Service
@@ -16,22 +18,32 @@ public class QuestionService {
         this.questionRepo = questionRepo;
     }
 
-    public List<Question> getAllQuestions() {
-        return questionRepo.findAll();
+    public ResponseEntity<List<Question>> getAllQuestions() {
+        try{
+            return new ResponseEntity<>(questionRepo.findAll(), HttpStatus.OK);
+        } catch (Exception e) {
+            e.printStackTrace();
+        }
+        return new ResponseEntity<>(new ArrayList<>(), HttpStatus.BAD_REQUEST);
     }
 
 
-    public List<Question> getQuestionByCategory(String category) {
-        return questionRepo.findAllByCategory(category);
+    public ResponseEntity<List<Question>> getQuestionByCategory(String category) {
+        try {
+        return new ResponseEntity<>(questionRepo.findAllByCategory(category), HttpStatus.OK);
+        } catch (Exception e) {
+            e.printStackTrace();
+        }
+        return new ResponseEntity<>(new ArrayList<>(), HttpStatus.BAD_REQUEST);
     }
 
-    public String addQuestion(Question question) {
+    public ResponseEntity<String> addQuestion(Question question) {
         questionRepo.save(question);
-        return ("Question added successfully");
+        return new ResponseEntity<>(("Question added successfully"), HttpStatus.CREATED);
     }
 
-    public String addAllQuestions(List<Question> questions) {
+    public ResponseEntity<String> addAllQuestions(List<Question> questions) {
         questionRepo.saveAll(questions);
-        return ("Question added successfully");
+        return new ResponseEntity<>(("Question added successfully"), HttpStatus.CREATED);
     }
 }
