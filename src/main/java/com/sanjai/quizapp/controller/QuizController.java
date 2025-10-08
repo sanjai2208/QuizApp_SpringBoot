@@ -2,6 +2,7 @@ package com.sanjai.quizapp.controller;
 
 import com.sanjai.quizapp.model.Question;
 import com.sanjai.quizapp.model.QuestionWrapper;
+import com.sanjai.quizapp.model.Response;
 import com.sanjai.quizapp.service.QuizService;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.http.HttpStatus;
@@ -27,5 +28,12 @@ public class QuizController {
     @GetMapping("get/{quizId}")
     public ResponseEntity<List<QuestionWrapper>> getQuiz(@PathVariable int quizId){
         return quizService.getQuizQuestions(quizId);
+    }
+
+    @PostMapping("submit/{id}")
+    public ResponseEntity<Integer> submitQuiz(
+            @PathVariable Integer id,
+            @RequestBody List<Response> responses){
+        return quizService.calculateResult(id, responses);
     }
 }

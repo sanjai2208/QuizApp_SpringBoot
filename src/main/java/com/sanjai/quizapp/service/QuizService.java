@@ -3,6 +3,7 @@ package com.sanjai.quizapp.service;
 import com.sanjai.quizapp.model.Question;
 import com.sanjai.quizapp.model.QuestionWrapper;
 import com.sanjai.quizapp.model.Quiz;
+import com.sanjai.quizapp.model.Response;
 import com.sanjai.quizapp.repository.QuestionRepo;
 import com.sanjai.quizapp.repository.QuizRepo;
 import org.springframework.http.HttpStatus;
@@ -48,9 +49,29 @@ public class QuizService {
                     q.getOption2(),
                     q.getOption3(),
                     q.getOption4());
-            questionForUser.add(qw); m
+            questionForUser.add(qw);
         }
 
        return new ResponseEntity<>(questionForUser, HttpStatus.OK);
+    }
+
+    public ResponseEntity<Integer> calculateResult(
+            Integer id, List<Response> responses) {
+        Quiz quiz = quizRepo.findById(id).get();
+        List<Question> questions = quiz.getQuestions();
+        int rightAns = 0;
+        int i = 0;
+        for(Response response : responses){
+                if(response
+                        .getResponse()
+                        .equals(questions
+                                .get(i)
+                                .getCorrectAnswer()))
+                {
+                    rightAns++;
+                }
+                i++;
+        }
+        return new ResponseEntity<>(rightAns, HttpStatus.OK);
     }
 }
